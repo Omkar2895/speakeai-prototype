@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpeakeAI - voice hisaab for shopkeepers</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">SpeakeAI <small>awaaz se hisaab</small></div>
+    <span class="badge" id="demoBadge">Demo data</span>
+  </header>
+
+  <div id="support" class="banner" hidden></div>
+
+  <main id="viewHome" class="view">
+    <section class="card">
+      <h2>Baaki hisaab <small>Dues</small></h2>
+      <ul id="list" class="list"></ul>
+      <p id="empty" class="muted" hidden>Abhi koi khata nahi. Mic dabakar pehla naam boliye.</p>
+      <div class="total" id="total"></div>
+    </section>
+
+    <section class="card assistant" aria-live="polite">
+      <div id="status" class="status">Mic dabaiye aur boliye</div>
+      <div id="heard" class="heard" hidden></div>
+      <div id="reply" class="reply" hidden></div>
+      <div id="confirmRow" class="confirmRow" hidden>
+        <button id="yesBtn" class="yes" type="button">Haan</button>
+        <button id="noBtn" class="no" type="button">Nahi</button>
+      </div>
+      <div id="reminder" class="reminder" hidden>
+        <div class="label">Yaad dilane ka sandesh <small>Reminder message to send</small></div>
+        <div id="reminderText"></div>
+        <button id="copyBtn" type="button" class="secondary">Sandesh copy karein</button>
+      </div>
+    </section>
+
+    <div class="micWrap">
+      <button id="micBtn" class="mic" type="button" aria-label="Boliye (speak)">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg>
+      </button>
+    </div>
+
+    <form id="typeForm" class="typeRow" autocomplete="off">
+      <input id="typeInput" type="text" placeholder="Ya yahan likhiye: Mishra ji ka dedh sau likh lo" aria-label="Type instead of speaking">
+      <button type="submit" class="secondary">Bhejein</button>
+    </form>
+    <div class="chips" id="chips"></div>
+    <p class="foot"><button id="resetBtn" class="link" type="button">Reset demo data</button></p>
+  </main>
+
+  <main id="viewNext" class="view" hidden>
+    <section class="card">
+      <h2>Aage kya <small>What comes next</small></h2>
+      <p class="muted">One voice engine, more everyday jobs. Hisaab aur kaagaz: money and paperwork, by speaking.</p>
+      <div class="road">
+        <div class="step now"><span class="tag now">Working now</span><b>Udhaar ka hisaab</b><p>Boliye, sunie, confirm kijiye. Dues, payments, balance and reminder message. This is what you can try on the first tab.</p></div>
+        <div class="step"><span class="tag">Planned</span><b>Bill aur ticket status</b><p>Ask "bijli ka bill kitna aaya?" and hear the answer in plain Hindi. Read-only. Not built in this prototype.</p></div>
+        <div class="step"><span class="tag">Planned</span><b>Kaagaz ke kadam</b><p>Birth, death and marriage certificates: which documents, which office, what next. One state first, checked against the official portal. Not built yet.</p></div>
+        <div class="step"><span class="tag">Planned</span><b>Pension aur yojana</b><p>After a certificate, help the family move on to pension, insurance and bank claims. Not built yet.</p></div>
+      </div>
+      <p class="muted small">Only the first item is working in this prototype. The rest is the plan, labelled honestly.</p>
+    </section>
+  </main>
+
+  <nav class="tabs">
+    <button type="button" data-view="viewHome" class="on">Hisaab</button>
+    <button type="button" data-view="viewNext">Aage kya</button>
+  </nav>
+</div>
+<script src="parser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
